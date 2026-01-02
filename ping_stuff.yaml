@@ -1,0 +1,12 @@
+---
+- name: Gather
+  become: yes
+  hosts: rhel
+  tasks:
+    - name: getstuff
+      ansible.builtin.setup:
+        gather_subset: network
+    - name: show stuff
+      debug:
+        msg: "Host {{ ansible_hostname }}"
+
